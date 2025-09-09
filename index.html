@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALUMNI RW VIP - Fitur Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .control-panel {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .panel-title {
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .switch-text {
+            font-size: 1.2rem;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #ffcc00;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .server-list {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .server-title {
+            font-size: 1.8rem;
+            color: #ffcc00;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .servers {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .server {
+            background: rgba(40, 40, 80, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .server:hover {
+            transform: scale(1.03);
+        }
+        
+        .server-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .server-flag {
+            font-size: 2.5rem;
+        }
+        
+        .server-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .server-name {
+            font-size: 1.2rem;
+            color: #ffcc00;
+        }
+        
+        .server-ping {
+            color: #0f0;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .server-switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .server-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .status-off {
+            background-color: #ff4444;
+            color: white;
+        }
+        
+        .status-on {
+            background-color: #00cc66;
+            color: white;
+        }
+        
+        .active-server {
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+            background: rgba(50, 50, 90, 0.8);
+        }
+        
+        .status-panel {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .status-title {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-active {
+            background-color: #0f0;
+            box-shadow: 0 0 10px #0f0;
+        }
+        
+        .status-inactive {
+            background-color: #f00;
+            box-shadow: 0 0 10px #f00;
+        }
+        
+        .status-text {
+            color: #ccc;
+        }
+        
+        .current-server {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .server-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .toggle-text {
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-width: 30px;
+        }
+        
+        .toggle-on {
+            color: #00cc66;
+        }
+        
+        .toggle-off {
+            color: #ff4444;
+        }
+        
+        .disclaimer {
+            background: rgba(200, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .disclaimer-title {
+            color: #ff5555;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .disclaimer-text {
+            color: #ff9999;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #ccc;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .feature-desc {
+            color: #ccc;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><i class="fas fa-crown"></i></div>
+            <h1>ALUMNI RW VIP</h1>
+            <p class="subtitle">Room Wangi Telah di rancang untuk cara curang bermain anda menemukan anda dengan lawan bot terus tanpa batas.</p>
+        </header>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3 class="feature-title">Bug Musuh Bot</h3>
+                <p class="feature-desc">Fitur canggih yang memanipulasi AI lawan untuk memberikan keuntungan strategis dalam pertandingan.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-globe-asia"></i></div>
+                <h3 class="feature-title">VPN Eksklusif</h3>
+                <p class="feature-desc">Akses server khusus dengan latency rendah untuk pengalaman bermain yang lebih smooth.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="feature-title">Boost Performance</h3>
+                <p class="feature-desc">Optimasi koneksi dan performa permainan untuk mengurangi lag dan delay selama pertandingan.</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="control-panel">
+                <h2 class="panel-title">Kontrol Fitur</h2>
+                
+                <div class="switch-container">
+                    <div class="switch-text">Bug Musuh Bot</div>
+                    <label class="switch">
+                        <input type="checkbox" id="botToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <div class="switch-text">Mode Rank</div>
+                    <label class="switch">
+                        <input type="checkbox" id="vpnToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="switch-container">
+                    <div class="switch-text">Mode Classic</div>
+                    <label class="switch">
+                        <input type="checkbox" id="stealthToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="status-panel">
+                    <h3 class="status-title">Status Sistem:</h3>
+                    
+                    <div class="status-indicator">
+                        <div class="status-dot status-inactive" id="botStatus"></div>
+                        <div class="status-text">Musuh Bot: <span class="current-server" id="botStatusText">Non-Aktif</span></div>
+                    </div>
+                    
+                    <div class="status-indicator">
+                        <div class="status-dot status-inactive" id="vpnStatus"></div>
+                        <div class="status-text">VPN: <span class="current-server" id="vpnStatusText">Terputus</span></div>
+                    </div>
+                    
+                    <div class="status-indicator">
+                        <div class="status-dot status-inactive" id="stealthStatus"></div>
+                        <div class="status-text">Mode Stealth: <span class="current-server" id="stealthStatusText">Non-Aktif</span></div>
+                    </div>
+                    
+                    <div class="status-indicator">
+                        <div class="status-dot status-inactive" id="serverStatus"></div>
+                        <div class="status-text">Server Terpilih: <span class="current-server" id="currentServer">Tidak ada</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="server-list">
+                <h2 class="server-title">Pilih Server Bug</h2>
+                <div class="servers">
+                    <div class="server" id="laosServer">
+                        <div class="server-info">
+                            <div class="server-flag">🇱🇦</div>
+                            <div class="server-details">
+                                <div class="server-name">Laos</div>
+                                <div class="server-ping">Ping: 35ms</div>
+                            </div>
+                        </div>
+                        <div class="server-toggle">
+                            <span class="toggle-text toggle-off" id="laosToggleText">OFF</span>
+                            <label class="switch">
+                                <input type="checkbox" id="laosToggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-text toggle-on" id="laosToggleOnText">ON</span>
+                        </div>
+                    </div>
+                    
+                    <div class="server" id="vietnamServer">
+                        <div class="server-info">
+                            <div class="server-flag">🇻🇳</div>
+                            <div class="server-details">
+                                <div class="server-name">Vietnam</div>
+                                <div class="server-ping">Ping: 42ms</div>
+                            </div>
+                        </div>
+                        <div class="server-toggle">
+                            <span class="toggle-text toggle-off" id="vietnamToggleText">OFF</span>
+                            <label class="switch">
+                                <input type="checkbox" id="vietnamToggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-text toggle-on" id="vietnamToggleOnText">ON</span>
+                        </div>
+                    </div>
+                    
+                    <div class="server" id="cambodiaServer">
+                        <div class="server-info">
+                            <div class="server-flag">🇰🇭</div>
+                            <div class="server-details">
+                                <div class="server-name">Cambodia</div>
+                                <div class="server-ping">Ping: 38ms</div>
+                            </div>
+                        </div>
+                        <div class="server-toggle">
+                            <span class="toggle-text toggle-off" id="cambodiaToggleText">OFF</span>
+                            <label class="switch">
+                                <input type="checkbox" id="cambodiaToggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-text toggle-on" id="cambodiaToggleOnText">ON</span>
+                        </div>
+                    </div>
+                    
+                    <div class="server" id="bangladeshServer">
+                        <div class="server-info">
+                            <div class="server-flag">🇧🇩</div>
+                            <div class="server-details">
+                                <div class="server-name">Bangladesh</div>
+                                <div class="server-ping">Ping: 68ms</div>
+                            </div>
+                        </div>
+                        <div class="server-toggle">
+                            <span class="toggle-text toggle-off" id="bangladeshToggleText">OFF</span>
+                            <label class="switch">
+                                <input type="checkbox" id="bangladeshToggle">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-text toggle-on" id="bangladeshToggleOnText">ON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <h3 class="disclaimer-title">Peringatan</h3>
+            <p class="disclaimer-text">Server Room Wangi Alumni Rw selalu Aman secara private jadi tidak usah khawatir akun akan ke banned karna team kami selalu update server dan menjaga dengan Keamanan.</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 Room Wangi MLBB | Website simulasi untuk tujuan demonstrasi</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const botToggle = document.getElementById('botToggle');
+            const vpnToggle = document.getElementById('vpnToggle');
+            const stealthToggle = document.getElementById('stealthToggle');
+            
+            const botStatus = document.getElementById('botStatus');
+            const vpnStatus = document.getElementById('vpnStatus');
+            const stealthStatus = document.getElementById('stealthStatus');
+            const serverStatus = document.getElementById('serverStatus');
+            
+            const botStatusText = document.getElementById('botStatusText');
+            const vpnStatusText = document.getElementById('vpnStatusText');
+            const stealthStatusText = document.getElementById('stealthStatusText');
+            const currentServerText = document.getElementById('currentServer');
+            
+            // Server elements
+            const laosToggle = document.getElementById('laosToggle');
+            const vietnamToggle = document.getElementById('vietnamToggle');
+            const cambodiaToggle = document.getElementById('cambodiaToggle');
+            const bangladeshToggle = document.getElementById('bangladeshToggle');
+            
+            const laosToggleText = document.getElementById('laosToggleText');
+            const vietnamToggleText = document.getElementById('vietnamToggleText');
+            const cambodiaToggleText = document.getElementById('cambodiaToggleText');
+            const bangladeshToggleText = document.getElementById('bangladeshToggleText');
+            
+            const laosToggleOnText = document.getElementById('laosToggleOnText');
+            const vietnamToggleOnText = document.getElementById('vietnamToggleOnText');
+            const cambodiaToggleOnText = document.getElementById('cambodiaToggleOnText');
+            const bangladeshToggleOnText = document.getElementById('bangladeshToggleOnText');
+            
+            const laosServer = document.getElementById('laosServer');
+            const vietnamServer = document.getElementById('vietnamServer');
+            const cambodiaServer = document.getElementById('cambodiaServer');
+            const bangladeshServer = document.getElementById('bangladeshServer');
+            
+            let currentServer = null;
+            
+            // Initialize all server toggles to OFF state
+            function initializeServerToggles() {
+                laosToggle.checked = false;
+                vietnamToggle.checked = false;
+                cambodiaToggle.checked = false;
+                bangladeshToggle.checked = false;
+                
+                laosToggleText.style.display = 'block';
+                laosToggleOnText.style.display = 'none';
+                vietnamToggleText.style.display = 'block';
+                vietnamToggleOnText.style.display = 'none';
+                cambodiaToggleText.style.display = 'block';
+                cambodiaToggleOnText.style.display = 'none';
+                bangladeshToggleText.style.display = 'block';
+                bangladeshToggleOnText.style.display = 'none';
+                
+                laosServer.classList.remove('active-server');
+                vietnamServer.classList.remove('active-server');
+                cambodiaServer.classList.remove('active-server');
+                bangladeshServer.classList.remove('active-server');
+                
+                currentServer = null;
+                currentServerText.textContent = 'Tidak ada';
+                serverStatus.classList.remove('status-active');
+                serverStatus.classList.add('status-inactive');
+            }
+            
+            // Initialize on page load
+            initializeServerToggles();
+            
+            botToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    botStatus.classList.remove('status-inactive');
+                    botStatus.classList.add('status-active');
+                    botStatusText.textContent = 'Aktif';
+                } else {
+                    botStatus.classList.remove('status-active');
+                    botStatus.classList.add('status-inactive');
+                    botStatusText.textContent = 'Non-Aktif';
+                }
+            });
+            
+            vpnToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    vpnStatus.classList.remove('status-inactive');
+                    vpnStatus.classList.add('status-active');
+                    vpnStatusText.textContent = 'Terhubung';
+                } else {
+                    vpnStatus.classList.remove('status-active');
+                    vpnStatus.classList.add('status-inactive');
+                    vpnStatusText.textContent = 'Terputus';
+                    initializeServerToggles();
+                }
+            });
+            
+            stealthToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    stealthStatus.classList.remove('status-inactive');
+                    stealthStatus.classList.add('status-active');
+                    stealthStatusText.textContent = 'Aktif';
+                } else {
+                    stealthStatus.classList.remove('status-active');
+                    stealthStatus.classList.add('status-inactive');
+                    stealthStatusText.textContent = 'Non-Aktif';
+                }
+            });
+            
+            function setActiveServer(serverToggle, serverName, toggleText, toggleOnText, serverElement) {
+                // Reset all toggles
+                initializeServerToggles();
+                
+                // Set the selected server as active
+                serverToggle.checked = true;
+                toggleText.style.display = 'none';
+                toggleOnText.style.display = 'block';
+                serverElement.classList.add('active-server');
+                
+                currentServer = serverName;
+                currentServerText.textContent = serverName;
+                
+                serverStatus.classList.remove('status-inactive');
+                serverStatus.classList.add('status-active');
+            }
+            
+            laosToggle.addEventListener('change', function() {
+                if (this.checked && vpnToggle.checked) {
+                    setActiveServer(laosToggle, 'Laos', laosToggleText, laosToggleOnText, laosServer);
+                } else {
+                    initializeServerToggles();
+                }
+            });
+            
+            vietnamToggle.addEventListener('change', function() {
+                if (this.checked && vpnToggle.checked) {
+                    setActiveServer(vietnamToggle, 'Vietnam', vietnamToggleText, vietnamToggleOnText, vietnamServer);
+                } else {
+                    initializeServerToggles();
+                }
+            });
+            
+            cambodiaToggle.addEventListener('change', function() {
+                if (this.checked && vpnToggle.checked) {
+                    setActiveServer(cambodiaToggle, 'Cambodia', cambodiaToggleText, cambodiaToggleOnText, cambodiaServer);
+                } else {
+                    initializeServerToggles();
+                }
+            });
+            
+            bangladeshToggle.addEventListener('change', function() {
+                if (this.checked && vpnToggle.checked) {
+                    setActiveServer(bangladeshToggle, 'Bangladesh', bangladeshToggleText, bangladeshToggleOnText, bangladeshServer);
+                } else {
+                    initializeServerToggles();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
